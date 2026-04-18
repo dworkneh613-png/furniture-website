@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON WEB | Nexus Furniture Home</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@100;400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="font-sans" data-theme="light">
+
+    <!-- NAVIGATION: This holds the site together -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 5px; text-decoration: none; color: inherit;">
+                <span style="font-weight: 900; letter-spacing: -1.5px; font-size: 1.5rem; font-family: 'Montserrat';">NEXUS</span>
+                <span style="font-weight: 100; letter-spacing: 4px; font-size: 1.5rem; font-family: 'Montserrat';">Solution</span>
+                <span style="color: #00e5ff; font-size: 1.5rem;">.</span>
+            </a>
+            <nav>
+                <ul style="display: flex; list-style: none; gap: 2rem;">
+                    <li><a href="index.html" style="text-decoration:none; color:inherit; font-weight:800; text-transform:uppercase; font-size:0.7rem; letter-spacing:1px;">Home</a></li>
+                    <li><a href="Categories.html" style="text-decoration:none; color:inherit; font-weight:800; text-transform:uppercase; font-size:0.7rem; letter-spacing:1px;">Categories</a></li>
+                    <li><a href="Shop.html" style="text-decoration:none; color:inherit; font-weight:800; text-transform:uppercase; font-size:0.7rem; letter-spacing:1px;">Shop</a></li>
+                    <li><a href="Vision.html" style="text-decoration:none; color:inherit; font-weight:800; text-transform:uppercase; font-size:0.7rem; letter-spacing:1px;">Vision</a></li>
+                    <li><a href="FAQ.html" style="text-decoration:none; color:inherit; font-weight:800; text-transform:uppercase; font-size:0.7rem; letter-spacing:1px;">FAQ</a></li>
+                    <li><a href="Contact.html" style="text-decoration:none; color:inherit; font-weight:800; text-transform:uppercase; font-size:0.7rem; letter-spacing:1px;">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 10px;">
+                <button id="lang-toggle" style="background:none; border:1px solid var(--border); width:40px; height:40px; border-radius:50%; color:var(--text); font-weight:bold; cursor:pointer;">AM</button>
+                <button id="theme-toggle" style="background:none; border:1px solid var(--border); width:40px; height:40px; border-radius:50%; color:var(--text); cursor:pointer;"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" style="height: 90vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white;">
+        <div class="container">
+            <h1 style="font-family: 'Montserrat'; font-weight: 900; font-size: 5rem; text-transform: uppercase; letter-spacing: -3px; line-height: 0.9; margin-bottom: 2rem;">
+                Nexus <br/> <span style="color: var(--primary);">Furniture.</span>
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.8; max-width: 600px; margin: 0 auto 3rem auto; font-weight: 300;">Luxury master craftsmanship for modern Ethiopian homes. Ethically sourced and precisely designed.</p>
+            
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <a href="Shop.html" class="btn-message" style="display: inline-block; padding: 1.2rem 3rem; text-decoration: none; width: auto;">Enter Shop</a>
+                <a href="Categories.html" style="display: inline-block; padding: 1.2rem 3rem; border: 1px solid white; color: white; border-radius: 10px; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 0.7rem;">Categories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK VISION TEASER -->
+    <section style="padding: 8rem 0; text-align: center;">
+        <div class="container">
+            <h2 style="font-family: 'Montserrat'; font-weight: 900; font-size: 3rem; margin-bottom: 2rem;">CRAFTING LEGACIES</h2>
+            <p style="max-width: 800px; margin: 0 auto 3rem auto; opacity: 0.6; line-height: 1.8;">Our vision is to redefine luxury living in Ethiopia. We provide discerning clients with timeless pieces that elevate their spaces.</p>
+            <a href="Vision.html" style="color: var(--primary); font-weight: 800; text-decoration: none; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">Read Our Full Vision →</a>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 0; text-align: center; border-top: 1px solid var(--border); opacity: 0.3; font-weight: 900; letter-spacing: 5px; font-size: 0.6rem;">
+        © 2026 IRON WEB • NEXUS Solution /Dawit WORKNEH
+    </footer>
+
+    <!-- External Script -->
+    <script src="main.js"></script>
+    <script>lucide.createIcons();</script>
+<script>
+    // --- SIMPLE THEME & ICON LOGIC ---
+function toggleMode() {
+    const current = document.body.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    localStorage.setItem('nexus_theme', next); // Saves choice for other pages
+    if (window.lucide) lucide.createIcons();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Apply saved theme immediately
+    const savedTheme = localStorage.getItem('nexus_theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+    
+    // 2. Render icons (Fixes missing social logos)
+    if (window.lucide) lucide.createIcons();
+    
+    // 3. Attach toggle function to button
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) themeBtn.onclick = toggleMode;
+});
+</script>
+
+</body>
+</html>

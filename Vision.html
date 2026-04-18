@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision | Nexus Furniture</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-theme="light" class="bg-[var(--bg)] text-[var(--text)] overflow-x-hidden">
+
+    <!-- UNIVERSAL HEADER -->
+     <header>
+        <div class="container flex justify-between items-center">
+             <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 5px; text-decoration: none; color: inherit;">
+                <span style="font-weight: 900; letter-spacing: -1.5px; font-size: 1.5rem; font-family: 'Montserrat';">NEXUS</span>
+                <span style="font-weight: 100; letter-spacing: 4px; font-size: 1.5rem; font-family: 'Montserrat';">Solution</span>
+                <span style="color: #00e5ff; font-size: 1.5rem;">.</span>
+            </a>
+            <nav>
+                <ul class="flex gap-8 list-none">
+                    <li><a href="index.html" data-en="Home" data-am="መነሻ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Home</a></li>
+                    <li><a href="Categories.html" data-en="Categories" data-am="ምድቦች" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Categories</a></li>
+                    <li><a href="Shop.html" data-en="Shop" data-am="ግዢ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Shop</a></li>
+                    <li><a href="Vision.html" data-en="Vision" data-am="ራዕይ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Vision</a></li>
+                    <li><a href="FAQ.html" data-en="FAQ" data-am="ጥያቄዎች" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">FAQ</a></li>
+                    <li><a href="Contact.html" data-en="Contact" data-am="እውቂያ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-4">
+                <button id="lang-toggle" class="w-10 h-10 rounded-full border border-white/10 font-black text-xs">AM</button>
+                <button id="theme-toggle" class="w-10 h-10 rounded-full border border-white/10"><i data-lucide="moon" class="w-4 h-4 mx-auto"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20">
+        <div class="container mx-auto px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal-left">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 border-t-2 border-l-2 border-[var(--primary)] rounded-tl-[50px]"></div>
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=1000" class="rounded-[40px] shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000" alt="Craftsmanship">
+                    <div class="absolute -bottom-8 -right-8 bg-[var(--primary)] p-8 rounded-[30px] shadow-xl text-white">
+                        <span class="block text-4xl font-black">20+</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest">Years of Artistry</span>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="reveal-right">
+                    <h2 data-en="The Nexus Philosophy" data-am="የNexus ፍልስፍና" class="text-6xl font-black mb-8 uppercase tracking-tighter leading-none">
+                        Heritage <br/><span class="text-[var(--primary)]">Reimagined.</span>
+                    </h2>
+                    <div class="space-y-6 text-lg font-light leading-relaxed opacity-80">
+                        <p>Nexus Furniture stands at the pinnacle of Ethiopian craftsmanship, where the ancient echoes of Axumite geometry meet the sleek logic of 21st-century minimalism. Our vision is rooted in the earth—specifically the high-altitude forests where <strong>Wanza (Cordia africana)</strong> and <strong>Zigba</strong> timber are sustainably harvested.</p>
+                        
+                        <p>We believe that every grain tells a story. By selecting raw, indigenous hardwoods that have matured over decades, we ensure that every desk, table, and sofa isn't just a piece of furniture, but a legacy. Our master artisans treat wood as a living medium, employing traditional hand-carving techniques passed down through generations of Ethiopian woodworkers.</p>
+                        
+                        <p>At Nexus, we don't follow trends; we define them. Our designs integrate modern luxury aesthetics with the cultural weight of Ethiopia. Whether it is the subtle incorporation of <strong>Tibeb patterns</strong> into leather upholstery or the architectural precision of our mahogany office suites, we strive to elevate the "Made in Ethiopia" label to a global symbol of uncompromising quality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        gsap.from(".reveal-left", { x: -100, opacity: 0, duration: 1.5, ease: "power4.out" });
+        gsap.from(".reveal-right", { x: 100, opacity: 0, duration: 1.5, ease: "power4.out", delay: 0.2 });
+    </script>
+<script>
+    // --- SIMPLE THEME & ICON LOGIC ---
+function toggleMode() {
+    const current = document.body.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    localStorage.setItem('nexus_theme', next); // Saves choice for other pages
+    if (window.lucide) lucide.createIcons();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Apply saved theme immediately
+    const savedTheme = localStorage.getItem('nexus_theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+    
+    // 2. Render icons (Fixes missing social logos)
+    if (window.lucide) lucide.createIcons();
+    
+    // 3. Attach toggle function to button
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) themeBtn.onclick = toggleMode;
+});
+</script>
+
+</body>
+</html>

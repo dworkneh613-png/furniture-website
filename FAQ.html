@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Nexus Furniture</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-theme="light" class="bg-[var(--bg)] text-[var(--text)]">
+
+     <header>
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 5px; text-decoration: none; color: inherit;">
+                <span style="font-weight: 900; letter-spacing: -1.5px; font-size: 1.5rem; font-family: 'Montserrat';">NEXUS</span>
+                <span style="font-weight: 100; letter-spacing: 4px; font-size: 1.5rem; font-family: 'Montserrat';">Solution</span>
+                <span style="color: #00e5ff; font-size: 1.5rem;">.</span>
+            </a>
+            <nav>
+                <ul class="flex gap-8 list-none">
+                    <li><a href="index.html" data-en="Home" data-am="መነሻ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Home</a></li>
+                    <li><a href="Categories.html" data-en="Categories" data-am="ምድቦች" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Categories</a></li>
+                    <li><a href="Shop.html" data-en="Shop" data-am="ግዢ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Shop</a></li>
+                    <li><a href="Vision.html" data-en="Vision" data-am="ራዕይ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Vision</a></li>
+                    <li><a href="FAQ.html" data-en="FAQ" data-am="ጥያቄዎች" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">FAQ</a></li>
+                    <li><a href="Contact.html" data-en="Contact" data-am="እውቂያ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-4">
+                <button id="lang-toggle" class="w-10 h-10 rounded-full border border-white/10 font-black text-xs">AM</button>
+                <button id="theme-toggle" class="w-10 h-10 rounded-full border border-white/10"><i data-lucide="moon" class="w-4 h-4 mx-auto"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-40 pb-20">
+        <div class="max-w-3xl mx-auto px-8">
+            <h2 data-en="Frequently Asked" data-am="ተደጋጋሚ ጥያቄዎች" class="text-7xl font-black mb-16 uppercase tracking-tighter text-center">Inquiries</h2>
+            
+            <div class="space-y-6">
+                <!-- Question 1 -->
+                <div class="accordion-item border-b border-white/10 group">
+                    <button onclick="toggleAccordion(this)" class="w-full py-8 flex justify-between items-center text-left hover:text-[var(--primary)] transition-colors">
+                        <span class="text-xl font-black uppercase tracking-tight">Do you offer white-glove delivery?</span>
+                        <i data-lucide="plus" class="w-6 h-6 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden pb-8 opacity-60 font-light text-lg">
+                        Yes. We provide full-service white-glove delivery throughout Addis Ababa and major regional hubs. This includes professional assembly and precise placement within your home or office by our specialized installation team.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="accordion-item border-b border-white/10 group">
+                    <button onclick="toggleAccordion(this)" class="w-full py-8 flex justify-between items-center text-left hover:text-[var(--primary)] transition-colors">
+                        <span class="text-xl font-black uppercase tracking-tight">What is the structural warranty?</span>
+                        <i data-lucide="plus" class="w-6 h-6 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden pb-8 opacity-60 font-light text-lg">
+                        Every Nexus piece is backed by a 2-year comprehensive structural warranty. We take pride in our kiln-drying process, which ensures our hardwoods are resilient to the diverse Ethiopian climate.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="accordion-item border-b border-white/10 group">
+                    <button onclick="toggleAccordion(this)" class="w-full py-8 flex justify-between items-center text-left hover:text-[var(--primary)] transition-colors">
+                        <span class="text-xl font-black uppercase tracking-tight">Can I customize dimensions?</span>
+                        <i data-lucide="plus" class="w-6 h-6 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content hidden pb-8 opacity-60 font-light text-lg">
+                        Absolutely. We specialize in bespoke office and residential solutions. Our design team can modify existing templates to fit your specific spatial requirements without sacrificing the piece's structural integrity.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        // --- SIMPLE THEME & ICON LOGIC ---
+function toggleMode() {
+    const current = document.body.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    localStorage.setItem('nexus_theme', next); // Saves choice for other pages
+    if (window.lucide) lucide.createIcons();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Apply saved theme immediately
+    const savedTheme = localStorage.getItem('nexus_theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+    
+    // 2. Render icons (Fixes missing social logos)
+    if (window.lucide) lucide.createIcons();
+    
+    // 3. Attach toggle function to button
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) themeBtn.onclick = toggleMode;
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Nexus Furniture</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body> 
+    <script>document.body.setAttribute('data-theme', localStorage.getItem('nexus_theme') || 'light');</script>
+
+    <header>
+      <div class="container flex justify-between items-center">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 5px; text-decoration: none; color: inherit;">
+                <span style="font-weight: 900; letter-spacing: -1.5px; font-size: 1.5rem; font-family: 'Montserrat';">NEXUS</span>
+                <span style="font-weight: 100; letter-spacing: 4px; font-size: 1.5rem; font-family: 'Montserrat';">Solution</span>
+                <span style="color: #00e5ff; font-size: 1.5rem;">.</span>
+            </a>
+            <nav>
+                <ul class="flex gap-8 list-none">
+                    <li><a href="index.html" data-en="Home" data-am="መነሻ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Home</a></li>
+                    <li><a href="Categories.html" data-en="Categories" data-am="ምድቦች" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Categories</a></li>
+                    <li><a href="Shop.html" data-en="Shop" data-am="ግዢ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Shop</a></li>
+                    <li><a href="Vision.html" data-en="Vision" data-am="ራዕይ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Vision</a></li>
+                    <li><a href="FAQ.html" data-en="FAQ" data-am="ጥያቄዎች" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">FAQ</a></li>
+                    <li><a href="Contact.html" data-en="Contact" data-am="እውቂያ" class="text-[10px] font-black uppercase tracking-widest no-underline text-inherit">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex gap-4">
+<div class="flex items-center gap-3">
+    <!-- 1. The Language Toggle -->
+    <button id="lang-toggle" class="w-10 h-10 rounded-full border border-white/10 font-black text-[10px] flex items-center justify-center">AM</button>
+
+    <!-- 2. NEW: The Cart Toggle (Proportional & Styled) -->
+    <button onclick="openCart()" class="relative w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
+        <i data-lucide="shopping-cart" class="w-4 h-4 opacity-70"></i>
+        <!-- The Number Badge -->
+        <span id="nav-cart-badge" class="absolute -top-1 -right-1 bg-[var(--primary)] text-white text-[8px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-lg" style="display: none;">0</span>
+    </button>
+
+    <!-- 3. The Theme Toggle -->
+    <button id="theme-toggle" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center">
+        <i data-lucide="moon" class="w-4 h-4"></i>
+    </button>
+        </div>
+    </header>
+
+    <main class="min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-8xl md:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-4">Let's <br/><span class="text-[var(--primary)]">Connect.</span></h2>
+                <p class="text-[10px] font-bold uppercase tracking-[0.5em] opacity-40">Direct Access to Luxury Solutions</p>
+            </div>
+
+            <!-- Huge Social Tiles -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-6xl mx-auto mb-16">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/251913697326" class="aspect-square bg-white/5 border border-white/10 rounded-[40px] flex flex-col items-center justify-center hover:bg-green-600 transition-all duration-500 group">
+                    <i data-lucide="message-circle" class="w-12 h-12 mb-4 group-hover:scale-125 transition-transform"></i>
+                    <span class="text-[10px] font-black uppercase tracking-widest">WhatsApp</span>
+                </a>
+                <!-- Telegram -->
+                <a href="https://t.me/Dave_3210" class="aspect-square bg-white/5 border border-white/10 rounded-[40px] flex flex-col items-center justify-center hover:bg-blue-500 transition-all duration-500 group">
+                    <i data-lucide="send" class="w-12 h-12 mb-4 group-hover:scale-125 transition-transform"></i>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Telegram</span>
+                </a>
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@davegamer121" class="aspect-square bg-white/5 border border-white/10 rounded-[40px] flex flex-col items-center justify-center hover:bg-zinc-800 transition-all duration-500 group">
+                    <i data-lucide="music-2" class="w-12 h-12 mb-4 group-hover:scale-125 transition-transform"></i>
+                    <span class="text-[10px] font-black uppercase tracking-widest">TikTok</span>
+                </a>
+                <!-- Instagram -->
+                <a href="https://instagram.com/dav_e3210" class="aspect-square bg-white/5 border border-white/10 rounded-[40px] flex flex-col items-center justify-center hover:bg-gradient-to-tr from-yellow-500 to-purple-600 transition-all duration-500 group">
+                    <i data-lucide="instagram" class="w-12 h-12 mb-4 group-hover:scale-125 transition-transform"></i>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Instagram</span>
+                </a>
+            </div>
+
+            <!-- Crystal Clear Text Links -->
+            <div class="flex flex-col items-center space-y-4">
+                <a href="tel:+251913697326" class="text-3xl md:text-5xl font-light hover:text-[var(--primary)] transition-colors tracking-tighter">+251 913 697 326</a>
+                <a href="mailto:dworkneh613@gmail.com" class="text-xl md:text-2xl font-light opacity-60 hover:opacity-100 transition-all">dworkneh613@gmail.com</a>
+                <div class="pt-8 text-[9px] font-black uppercase tracking-[0.6em] opacity-30">Nexus HQ • Addis Ababa, Ethiopia</div>
+            </div>
+        </div>
+    </main>
+    <script src="main.js"></script>
+<script>
+    // --- SIMPLE THEME & ICON LOGIC ---
+function toggleMode() {
+    const current = document.body.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    localStorage.setItem('nexus_theme', next); // Saves choice for other pages
+    if (window.lucide) lucide.createIcons();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Apply saved theme immediately
+    const savedTheme = localStorage.getItem('nexus_theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+    
+    // 2. Render icons (Fixes missing social logos)
+    if (window.lucide) lucide.createIcons();
+    
+    // 3. Attach toggle function to button
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) themeBtn.onclick = toggleMode;
+});
+</script>
+
+</body>
+</html>

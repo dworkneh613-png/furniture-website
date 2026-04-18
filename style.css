@@ -1,0 +1,61 @@
+:root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --text: #050505;
+    --primary: #ff6b00; 
+    --accent: #050505;
+    --border: rgba(0,0,0,0.08);
+    --card-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] {
+    --bg: #050505;
+    --surface: #0f0f0f;
+    --text: #ffffff;
+    --primary: #00a3ff; 
+    --accent: #ffffff;
+    --border: rgba(255,255,255,0.08);
+    --card-shadow: 0 10px 40px -15px rgba(0,163,255,0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow-x: hidden;
+}
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+header {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+}
+header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: 'Montserrat'; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; text-decoration: none; color: var(--text); }
+.logo span { color: var(--primary); }
+
+nav ul { display: flex; list-style: none; gap: 2rem; }
+nav a { text-decoration: none; color: var(--text); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; transition: 0.3s; }
+nav a:hover { opacity: 1; color: var(--primary); }
+
+/* Jiji-Style Card Adjustments */
+.jiji-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: 0.4s; position: relative; }
+.jiji-price-tag { background: #28a745; color: white; padding: 5px 15px; border-radius: 5px; font-weight: 900; display: inline-block; margin-bottom: 10px; }
+[data-theme="dark"] .jiji-price-tag { background: #d4af37; color: #000; } /* Luxury Gold in Dark Mode */
+
+.admin-form { background: var(--surface); padding: 2rem; border-radius: 30px; border: 2px dashed var(--primary); margin-bottom: 4rem; }
+input, textarea, select { width: 100%; padding: 1rem; margin: 0.5rem 0; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+
+/* Keep your existing animations and button styles */
+.btn-action { padding: 1rem; border-radius: 20px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; text-decoration: none; text-align: center; transition: 0.3s; cursor: pointer; border:none; }
+.btn-message { background: var(--primary); color: white; width: 100%; }
+.controls { display: flex; gap: 0.5rem; }
+.control-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
